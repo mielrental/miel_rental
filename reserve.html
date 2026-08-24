@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミエルレンタル予約フォーム</title>
+
+<style>
+  body {
+    font-family: sans-serif;
+    padding: 20px;
+    background: #f7f7f7;
+    line-height: 1.7;
+  }
+
+  /* ▼ ヘッダー（共通） */
+  .nav {
+    background: #fff;
+    padding: 12px 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+  }
+  .nav a:hover { text-decoration: underline; }
+
+  /* ▼ セクション */
+  .section {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  .price-box {
+    background: #eef;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+  }
+
+  .alert {
+    color: #d00;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  #headerAlert {
+    color: #d00;
+    font-size: 16px;
+    margin-bottom: 15px;
+    display: none;
+  }
+
+  button {
+    width: 100%;
+    padding: 15px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    margin-top: 20px;
+  }
+
+  /* ▼ フッター（共通） */
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+  }
+  footer a {
+    color: #007bff;
+    text-decoration: none;
+    margin: 0 10px;
+  }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+
+<body>
+
+<!-- ▼ 共通ヘッダー -->
+<nav class="nav">
+  <a href="index.html">トップページ</a>
+  <a href="binoculars.html">ラインナップ</a>
+  <a href="reserve.html">予約フォーム</a>
+</nav>
+
+<h1>ミエルレンタル予約フォーム</h1>
+<div class="note">※：入力必須項目</div>
+<div id="headerAlert"></div>
+
+<form id="rentalForm" method="POST"
+  action="https://script.google.com/macros/s/AKfycbxUFeDaci4QKbKTz_9zd27zDzij2QaNxjcODgOM_bQ5uyHfDONVLjh-jtp7RPWealrSxg/exec">
+
+  <!-- 基本情報 -->
+  <div class="section">
+    <h2>基本情報</h2>
+
+<label>お名前 ※</label>
+<input type="text" id="name" name="name" required>
+
+
+    <label>メールアドレス ※</label>
+    <input type="email" id="email" name="email" required>
+
+    <label>電話番号（SMS送信ができる番号） ※</label>
+    <input type="tel" id="tel" name="tel" required>
+
+    <label>郵便番号（任意）</label>
+    <input type="text" id="zipcode" name="zipcode" placeholder="例：0600042">
+
+    <label>配送先住所（自動入力可） ※</label>
+    <input type="text" id="address" name="address" required>
+
+    <label>番地 ※</label>
+    <input type="text" id="addressNumber" name="addressNumber" required>
+
+    <label>建物名・部屋番号（任意）</label>
+    <input type="text" id="building" name="building">
+  </div>
+
+  <!-- レンタル内容 -->
+  <div class="section">
+    <h2>レンタル内容</h2>
+
+    <label>希望機種 ※</label>
+    <select id="model" name="model" required>
+      <option value="">選択してください</option>
+      <option value="(サイトロン)SIII 1850ED STABILIZER">(サイトロン)SIII 1850ED STABILIZER</option>
+      <option value="(ビクセン)ATERA II ED H16×50WP">(ビクセン)ATERA II ED H16×50WP</option>
+      <option value="(ビクセン)ATERA II H14x42WP">(ビクセン)ATERA II H14x42WP</option>
+    </select>
+
+    <div id="modelInfo"
+      style="margin-top:15px; background:#fff; padding:15px; border-radius:8px; display:none;"></div>
+
+    <label>レンタル開始日 ※</label>
+    <input type="date" id="startDate" name="startDate" required>
+
+    <div id="nextDayAlert" class="alert" style="display:none;">
+      ※翌日からのレンタル開始は平日18：00～21：00の札幌テレビ塔近辺での手渡しとなります。
+    </div>
+
+    <label>レンタル終了日（返送手続日） ※</label>
+    <input type="date" id="endDate" name="endDate" required>
+
+    <div id="longAlert" class="alert" style="display:none;">
+      ※レンタル基本日数（2泊3日）を超える場合、1泊につき800円の追加料金が発生します。
+    </div>
+  </div>
+
+  <!-- 利用目的 -->
+  <div class="section">
+    <h2>利用目的（任意）</h2>
+
+    <select id="purpose" name="purpose">
+      <option value="">選択しない</option>
+      <option value="live">ライブ・コンサート</option>
+      <option value="sports">スポーツ観戦</option>
+      <option value="nature">自然観察</option>
+    </select>
+
+    <label>会場名（任意）</label>
+    <input type="text" id="venue" name="venue" placeholder="例：札幌ドーム、きたえーる">
+  </div>
+
+  <!-- 料金 -->
+  <div class="section">
+    <h2>料金</h2>
+
+    <div class="price-box">
+      <p>基本料金：<span id="basePrice">4500</span> 円</p>
+      <p>追加料金：<span id="extraPrice">0</span> 円</p>
+      <hr>
+      <p><strong>合計：<span id="totalPrice">4500</span> 円</strong></p>
+    </div>
+  </div>
+
+  <!-- 受け取り方法 -->
+  <div class="section">
+    <h2>受け取り方法 ※</h2>
+
+    <select id="receive" name="receive" required>
+      <option value="配送">配送（北海道内限定）</option>
+      <option value="手渡し">手渡し（札幌テレビ塔近辺）</option>
+    </select>
+  </div>
+
+  <p style="margin-top:20px; font-size:15px; color:#333;">
+    ご予約後、当方にて内容および在庫を確認のうえ、PayPay請求書を送付いたします。
+  </p>
+
+  <button type="submit">利用規約に同意のうえ、予約申し込み</button>
+
+  <input type="hidden" name="totalPrice" id="hiddenTotalPrice">
+
+</form>
+
+<!-- ▼ 共通フッター -->
+<footer>
+  <a href="terms.html">利用規約</a>｜
+  <a href="law.html">特定商取引法に基づく表示</a>｜
+  <a href="privacy.html">プライバシーポリシー</a>
+</footer>
+
+<script>
+/* ▼ 今日の日付 */
+const today = new Date();
+
+/* ▼ 翌日（当日不可 → 翌日を min に設定） */
+const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+const yyyy = tomorrow.getFullYear();
+const mm = ("0" + (tomorrow.getMonth() + 1)).slice(-2);
+const dd = ("0" + tomorrow.getDate()).slice(-2);
+
+/* ▼ 当日は選択不可 */
+document.getElementById("startDate").setAttribute("min", `${yyyy}-${mm}-${dd}`);
+
+/* ▼ 開始日の2日後以前は選択不可 */
+document.getElementById("startDate").addEventListener("change", function () {
+  const start = new Date(this.value);
+  if (!start) return;
+
+  // 開始日の2日後を計算
+  const minEnd = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 2);
+
+  const yyyy = minEnd.getFullYear();
+  const mm = ("0" + (minEnd.getMonth() + 1)).slice(-2);
+  const dd = ("0" + minEnd.getDate()).slice(-2);
+
+  // ▼ endDate の最短選択日を設定
+  document.getElementById("endDate").setAttribute("min", `${yyyy}-${mm}-${dd}`);
+
+  // ▼ もしユーザーが不正な日付を選んでいたらクリアする
+  const end = new Date(document.getElementById("endDate").value);
+  if (end < minEnd) {
+    document.getElementById("endDate").value = "";
+  }
+});
+
+
+/* ▼ 郵便番号 → 住所自動入力 */
+document.getElementById("zipcode").addEventListener("change", function () {
+  const zip = this.value;
+  if (!zip) return;
+
+  fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode=" + zip)
+    .then(res => res.json())
+    .then(data => {
+      if (data.results) {
+        const r = data.results[0];
+        document.getElementById("address").value =
+          r.address1 + r.address2 + r.address3;
+      }
+    });
+});
+
+/* ▼ 希望機種の概要データ */
+const modelDetails = {
+  "(サイトロン)SIII 1850ED STABILIZER": {
+    mag: "18倍",
+    bright: "7.7",
+    vib: "◎",
+    weight: "822g",
+    point: "推しが近すぎる！！"
+  },
+  "(ビクセン)ATERA II ED H16×50WP": {
+    mag: "16倍",
+    bright: "9.3",
+    vib: "◎",
+    weight: "840g",
+    point: "鮮明さはトップレベル！"
+  },
+  "(ビクセン)ATERA II H14x42WP": {
+    mag: "14倍",
+    bright: "8.3",
+    vib: "◎",
+    weight: "559g",
+    point: "性能よし、重さよし！"
+  }
+};
+
+/* ▼ 希望機種選択時に概要を表示 */
+document.getElementById("model").addEventListener("change", function () {
+  const selected = this.value;
+  const infoBox = document.getElementById("modelInfo");
+
+  if (!selected || !modelDetails[selected]) {
+    infoBox.style.display = "none";
+    infoBox.innerHTML = "";
+    return;
+  }
+
+  const d = modelDetails[selected];
+
+  infoBox.innerHTML = `
+    <strong>【製品概要】</strong><br>
+    倍率：${d.mag}<br>
+    明るさ：${d.bright}<br>
+    防振機能：${d.vib}<br>
+    重さ：${d.weight}<br>
+    ワンポイント：${d.point}
+  `;
+  infoBox.style.display = "block";
+});
+
+/* ▼ レンタル開始日ロジック */
+document.getElementById("startDate").addEventListener("change", function () {
+  const start = new Date(this.value);
+  if (!start) return;
+
+  const isTomorrow =
+    start.getFullYear() === tomorrow.getFullYear() &&
+    start.getMonth() === tomorrow.getMonth() &&
+    start.getDate() === tomorrow.getDate();
+
+  const weekday = start.getDay();
+  const isWeekday = (weekday >= 1 && weekday <= 5);
+
+  if (isTomorrow && !isWeekday) {
+    alert("翌日のレンタル開始は、月〜金のみ選択できます。");
+    this.value = "";
+    document.getElementById("nextDayAlert").style.display = "none";
+    document.getElementById("endDate").value = "";
+    resetPrice();
+    return;
+  }
+
+  if (isTomorrow && isWeekday) {
+    document.getElementById("nextDayAlert").style.display = "block";
+  } else {
+    document.getElementById("nextDayAlert").style.display = "none";
+  }
+
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 2);
+  const eyyyy = end.getFullYear();
+  const emm = ("0" + (end.getMonth() + 1)).slice(-2);
+  const edd = ("0" + end.getDate()).slice(-2);
+
+  document.getElementById("endDate").value = `${eyyyy}-${emm}-${edd}`;
+
+  calcPrice();
+});
+
+/* ▼ レンタル終了日変更時にも延泊判定 */
+document.getElementById("endDate").addEventListener("change", calcPrice);
+
+/* ▼ 料金計算 */
+function calcPrice() {
+  const startVal = document.getElementById("startDate").value;
+  const endVal = document.getElementById("endDate").value;
+
+  if (!startVal || !endVal) {
+    resetPrice();
+    return;
+  }
+
+  const start = new Date(startVal);
+  const end = new Date(endVal);
+
+  let base = 4500;
+
+  const isTomorrow =
+    start.getFullYear() === tomorrow.getFullYear() &&
+    start.getMonth() === tomorrow.getMonth() &&
+    start.getDate() === tomorrow.getDate();
+
+  const weekday = start.getDay();
+  const isWeekday = (weekday >= 1 && weekday <= 5);
+
+  if (isTomorrow && isWeekday) {
+    base = 4980;
+  }
+
+  const days = Math.floor((end - start) / (1000 * 60 * 60 * 24)) + 1;
+
+  let extra = 0;
+  if (days > 3) {
+    extra = (days - 3) * 800;
+    document.getElementById("longAlert").style.display = "block";
+  } else {
+    document.getElementById("longAlert").style.display = "none";
+  }
+
+  document.getElementById("basePrice").textContent = base;
+  document.getElementById("extraPrice").textContent = extra;
+  document.getElementById("totalPrice").textContent = base + extra;
+  document.getElementById("hiddenTotalPrice").value = base + extra;
+}
+
+/* ▼ 料金リセット */
+function resetPrice() {
+  document.getElementById("basePrice").textContent = 4500;
+  document.getElementById("extraPrice").textContent = 0;
+  document.getElementById("totalPrice").textContent = 4500;
+  document.getElementById("hiddenTotalPrice").value = 4500;
+  document.getElementById("longAlert").style.display = "none";
+}
+
+/* ▼ 必須項目チェック＋電話番号11桁チェック */
+document.getElementById("rentalForm").addEventListener("submit", function (e) {
+  const requiredFields = [
+    "email",
+    "tel",
+    "address",
+    "addressNumber",
+    "model",
+    "startDate",
+    "endDate",
+    "receive"
+  ];
+
+  let valid = true;
+
+  requiredFields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el.value || el.value.trim() === "") {
+      valid = false;
+    }
+  });
+
+  const tel = document.getElementById("tel").value.trim();
+  const telDigits = tel.replace(/\D/g, "");
+
+  if (telDigits.length !== 11) {
+    valid = false;
+    alert("電話番号は11桁で入力してください。（例：09012345678）");
+  }
+
+  if (!valid) {
+    e.preventDefault();
+    document.getElementById("headerAlert").textContent =
+      "必須項目が未入力、または電話番号が正しくありません。すべて入力してください。";
+    document.getElementById("headerAlert").style.display = "block";
+  }
+});
+</script>
+
+</body>
+</html>
